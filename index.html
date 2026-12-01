@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080e18">
+<title>PA Analyzer — M1 / M5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-icon">PA</div><div><b>PA ANALYZER</b><small>PRICE ACTION INTELLIGENCE</small></div></div>
+ <div class="nav-caption">WORKSPACE</div>
+ <button class="nav active" data-page="analyzer">◈ <span>Analisador M1 / M5</span></button>
+ <button class="nav" data-page="history">◷ <span>Histórico local</span></button>
+ <button class="nav" data-page="settings">⚙ <span>Configurações</span></button>
+ <div class="sidebar-bottom"><i></i> Sistema local<small>Sem Firebase · Sem login</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">TRADING WORKSPACE / PRICE ACTION AO VIVO</div><h1>PA <span>Analyzer</span></h1></div><div class="top-meta"><span class="m5-pill">● M1 6/6 · M5</span><span id="clock" class="clock">--:--:--</span></div></header>
+
+<section id="page-analyzer">
+ <div class="controlbar">
+  <label>ATIVO<select id="symbol"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>BTC/USD</option></select></label>
+  <label>TIMEFRAME<select id="timeframe"><option value="M1">M1 · 1 MINUTO</option><option value="M5" selected>M5 · 5 MINUTOS</option></select></label>
+  <button class="primary" id="marketBtn">↻ BUSCAR CANDLES M5</button>
+  <button class="secondary" id="liveBtn">▶ INICIAR AO VIVO</button>
+  <label class="file-label">IMPORTAR CSV<input type="file" id="csvFile" accept=".csv,text/csv"></label>
+  <span id="status" class="inline-status">Configure uma fonte de dados ou importe candles CSV.</span>
+ </div>
+ <div class="top-grid">
+  <section class="panel chart-panel">
+   <div class="panel-title"><div><div class="eyebrow">PRICE ACTION / OHLC</div><h2 id="chartTitle">EUR/USD <small>M5</small></h2></div><span class="source-tag" id="sourceTag">SEM DADOS</span></div>
+   <div class="chart-area"><canvas id="chart"></canvas><div id="chartPlaceholder">Importe candles CSV ou configure a API de mercado.</div></div>
+   <div class="chart-footer"><span id="lastTime">Último candle: —</span><span id="lastPrice">Fechamento: —</span></div>
+  </section>
+  <section class="panel score-panel">
+   <div class="panel-title"><div><div class="eyebrow">CONFLUENCE ENGINE</div><h2>Força do cenário</h2></div><span class="source-tag">QUANT</span></div>
+   <div class="score-circle" id="scoreCircle"><div><b id="score">—</b><small id="scoreUnit">/100</small></div></div>
+   <div id="scoreLabel" class="score-label">Aguardando candles</div><div id="direction" class="direction">SEM ANÁLISE</div>
+   <div class="score-pair"><div><small>COMPRA</small><b id="bullScore">—</b></div><div><small>VENDA</small><b id="bearScore">—</b></div></div>
+   <p class="muted-note">Pontuação heurística, não é probabilidade de lucro.</p>
+  </section>
+ </div>
+ <div class="bottom-grid">
+  <section class="panel"><div class="panel-title"><div><div class="eyebrow">MARKET STRUCTURE</div><h2>Leitura quantitativa</h2></div></div>
+   <p class="muted-note">M1: sinal liberado somente com 6/6 grupos alinhados na mesma direção. A indicação é para a próxima vela.</p><div class="metrics"><div><small>TENDÊNCIA</small><b id="trend">—</b></div><div><small>ESTRUTURA</small><b id="structure">—</b></div><div><small>VOLATILIDADE</small><b id="volatility">—</b></div></div>
+   <div id="signals" class="signal-list"><div class="empty">Nenhuma análise executada.</div></div>
+  </section>
+  <section class="panel"><div class="panel-title"><div><div class="eyebrow">CONDITIONAL TRADE PLAN</div><h2>Referências técnicas</h2></div></div>
+   <div class="trade-levels"><div><small>ENTRADA REF.</small><b id="entry">—</b></div><div><small>STOP REF.</small><b id="stop">—</b></div><div><small>ALVO REF.</small><b id="target">—</b></div></div>
+   <p id="caveat" class="muted-note">Aguardando análise.</p>
+  </section>
+ </div>
+ <div class="bottom-grid live-analysis-grid">
+  <section class="panel"><div class="panel-title"><div><div class="eyebrow">LIVE MARKET NARRATIVE</div><h2>Por que entrar ou aguardar?</h2></div><span class="source-tag">EXPLICAÇÃO</span></div><p id="analysisNarrative" class="analysis-narrative">Aguardando dados de mercado.</p></section>
+  <section class="panel"><div class="panel-title"><div><div class="eyebrow">PRICE ACTION MAP</div><h2>Mapa de níveis e zonas</h2></div><span class="source-tag">MARCAÇÕES</span></div><div id="levelsText" class="levels-text">As marcações aparecerão após a análise.</div><p class="muted-note">EMA 9/21, liquidez, pivôs, FVG e Order Block são marcações algorítmicas aproximadas; valide no gráfico da corretora.</p></section>
+ </div>
+ <section class="panel image-panel">
+  <div class="panel-title"><div><div class="eyebrow">IMAGE REVIEW</div><h2>Enviar print do gráfico</h2><p>Pré-visualize a imagem e registre sua leitura. A análise automática por IA requer uma conexão externa segura.</p></div><span class="source-tag">PRINT</span></div>
+  <div class="image-tools"><label class="dropzone" for="imageInput"><strong>＋ Selecionar print</strong><small>PNG, JPG ou WEBP · até 5 MB</small><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"></label><div class="image-preview" id="preview">Pré-visualização do print</div><button class="secondary" id="saveImageNote">SALVAR NO HISTÓRICO</button></div>
+  <div class="manual-note"><label>Observações da leitura (opcional)<textarea id="imageNotes" placeholder="Ex.: possível sweep de mínima, CHoCH comprador, reteste de suporte..."></textarea></label></div>
+ </section>
+</section>
+
+<section id="page-history" class="hidden"><section class="panel"><div class="panel-title"><div><div class="eyebrow">LOCAL AUDIT TRAIL</div><h2>Histórico salvo neste navegador</h2></div><div><button class="secondary" id="exportHistory">EXPORTAR JSON</button> <button class="secondary" id="clearHistory">LIMPAR HISTÓRICO</button></div></div><div id="historyList" class="history-list">Nenhuma análise salva.</div></section></section>
+
+<section id="page-settings" class="hidden"><section class="panel settings"><div class="eyebrow">LOCAL CONFIGURATION</div><h2>Configurações</h2>
+ <div class="warning"><b>Segurança:</b> esta versão é 100% estática. Se você inserir uma chave de API diretamente no navegador, ela poderá ser vista nas ferramentas do desenvolvedor e nas requisições. Use apenas para testes locais, nunca publique essas chaves no GitHub Pages ou em um site público.</div>
+ <h3>Fonte de dados Twelve Data</h3><label>API Key<input id="twelveKey" type="password" autocomplete="off" placeholder="Cole sua chave Twelve Data"></label><p class="muted-note">A chave fica apenas na memória desta aba; não é gravada no histórico.</p>
+ <button class="primary" id="saveSettings">USAR CHAVE NESTA SESSÃO</button>
+ <hr><h3>Análise ao vivo</h3><p class="muted-note">O modo ao vivo consulta a Twelve Data a cada 30 segundos (polling REST). Não é streaming tick a tick. O sistema analisa somente candles fechados para evitar sinais baseados em candle ainda em formação. A latência e disponibilidade dependem do plano e do feed contratado.</p><hr><h3>Claude Vision</h3><p class="muted-note">A análise automática do print com Claude foi desativada nesta versão sem backend para não expor sua chave Anthropic no navegador. Você pode enviar o print diretamente nesta conversa para eu analisar, ou futuramente adicionar uma função serverless protegida.</p>
+ <hr><h3>Armazenamento</h3><p class="muted-note">O histórico quantitativo fica no localStorage deste navegador. Limpar os dados do navegador pode apagar o histórico. Não há sincronização entre dispositivos.</p>
+</section></section>
+<footer>PA ANALYZER · M1 6/6 + M5 · Ferramenta de estudo técnico — não executa ordens.</footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>
